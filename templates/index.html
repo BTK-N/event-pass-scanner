@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Pass Manager</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/html5-qrcode.min.js" type="text/javascript"></script>
+</head>
+
+<body>
+    <div class="background-animated"></div>
+    <div class="container">
+        <header>
+            <h1>Event Pass Manager</h1>
+            <p>Generate & Scan QR Codes Seamlessly</p>
+        </header>
+
+        <main class="grid">
+            <!-- Dashboard Card -->
+            <section class="card glass-card">
+                <h2>Dashboard</h2>
+                <div class="stats">
+                    <div class="stat-box">
+                        <span class="stat-title">Verified</span>
+                        <span class="stat-value" id="verifiedPasses">{{ verified }}</span>
+                    </div>
+                </div>
+                <div class="action-section">
+                    <button id="generateBtn" class="btn primary-btn">
+                        <span class="btn-text">Generate QR Codes</span>
+                        <div class="spinner hidden"></div>
+                    </button>
+                    <p id="generateStatus" class="status-message"></p>
+                </div>
+            </section>
+
+            <!-- Scanner Card -->
+            <section class="card glass-card scanner-section">
+                <h2>Scanner</h2>
+                <div id="reader-container">
+                    <div id="reader"></div>
+                </div>
+                <div class="scanner-controls">
+                    <button id="startScanBtn" class="btn secondary-btn">Start Scanner</button>
+                    <button id="stopScanBtn" class="btn danger-btn hidden">Stop Scanner</button>
+                </div>
+                <div class="scan-result-container">
+                    <div id="scanOverlay" class="scan-overlay hidden">
+                        <div class="scan-animation"></div>
+                        <h3 id="scanResultText">Verified</h3>
+                        <p id="scanNameText">John Doe</p>
+                        <div id="scanDetails" class="hidden"
+                            style="margin-top: 1rem; text-align: left; background: rgba(0, 0, 0, 0.4); padding: 1rem; border-radius: 0.5rem; font-size: 0.85rem;">
+                            <p style="margin-bottom: 0.25rem; color: #cbd5e1;"><strong>Email:</strong> <span
+                                    id="detailEmail" style="color: #fff;"></span></p>
+                            <p style="margin-bottom: 0.25rem; color: #cbd5e1;"><strong>Payment:</strong> <span
+                                    id="detailPayment" style="color: #fff;"></span></p>
+                            <p style="margin-bottom: 0px; color: #cbd5e1;"><strong>Total Passes Pch:</strong> <span
+                                    id="detailTotalPasses" style="color: #fff;"></span></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            </section>
+
+            <!-- Verified List Card -->
+            <section class="card glass-card verified-section"
+                style="grid-column: 1 / -1; max-width: 600px; margin: 0 auto; width: 100%;">
+                <h2>Verified Owners List</h2>
+                <div class="verified-list"
+                    style="max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem;">
+                    {% for user in verified_users %}
+                    <div class="verified-item"
+                        style="background: rgba(255, 255, 255, 0.05); padding: 1rem; border-radius: 0.75rem; display: flex; flex-direction: column; gap: 0.25rem; border: 1px solid rgba(255, 255, 255, 0.05);">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <strong style="color: #fff;">{{ user.name }}</strong>
+                            <span class="badge"
+                                style="background: #10b981; color: #fff; padding: 0.25rem 0.75rem; border-radius: 1rem; font-size: 0.8rem; font-weight: 600;">{{
+                                user.pass_details }}</span>
+                        </div>
+                        <span class="user-email" style="color: #cbd5e1; font-size: 0.9rem;">{{ user.email }}</span>
+                    </div>
+                    {% else %}
+                    <p class="empty-list" style="color: #cbd5e1; text-align: center; font-style: italic;">No passes
+                        verified yet.</p>
+                    {% endfor %}
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
